@@ -11,49 +11,43 @@
     :root {
       --bg: #01030c; --panel: #040a1c; --panel-2: #06142e; --blue: #0a4a94; --blue-glow: #0f6fd6;
       --cyan: #2ac4f4; --fg: #eaf2ff; --muted: #8ea2c0; --line: rgba(140,170,220,.22);
-      --mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Segoe UI", Roboto, sans-serif;
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
-    body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.65 var(--mono); -webkit-font-smoothing: antialiased; }
+    body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.65 var(--sans); -webkit-font-smoothing: antialiased; }
     a { color: inherit; }
     a:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; border-radius: 6px; }
     main { max-width: 64rem; margin: 0 auto; padding: 0 1.25rem 4rem; }
 
     .top { display: flex; align-items: center; gap: .75rem; padding: 1.5rem 0 0; font-size: .85rem; color: var(--muted); }
-    .logo { width: 34px; height: 34px; display: grid; place-items: center; background: #06172f; color: var(--cyan); font-weight: 700; font-size: .85rem; border-radius: 4px; text-decoration: none; }
     .top a:not(.logo) { text-decoration: none; }
     .top a:not(.logo):hover { color: var(--cyan); }
     .top b { color: var(--fg); font-weight: 500; }
 
-    .hero { position: relative; margin: 1.5rem 0 3rem; padding: 4.5rem 2rem 2.5rem; border: 1px solid var(--line); border-radius: 22px; overflow: hidden;
-      background: linear-gradient(180deg, #01030c 0%, #020718 55%, #05234a 80%, #030d22 100%); isolation: isolate; }
-    .hero::before { content: ""; position: absolute; z-index: -1; width: 90%; height: 160%; right: -35%; bottom: -35%; border-radius: 50%;
-      border-top: 3px solid #35c8ff; box-shadow: 0 -8px 40px 4px rgba(42,196,244,.45), inset 0 14px 60px rgba(15,111,214,.35);
-      transform: rotate(-14deg); opacity: .9; }
-    .hero::after { content: ""; position: absolute; inset: auto 0 0 0; height: 38%; z-index: -1; background: linear-gradient(180deg, rgba(10,74,148,.55), rgba(3,10,30,0)); }
-    .label { color: var(--cyan); font-size: .85rem; letter-spacing: .06em; }
-    h1 { font-size: clamp(2rem, 6vw, 3.4rem); line-height: 1.1; margin: .2rem 0 .6rem; font-weight: 600; letter-spacing: -.02em; }
-    .role { font-size: clamp(1rem, 2.6vw, 1.3rem); margin: 0 0 1.5rem; color: var(--fg); }
-    .hero p.intro { max-width: 40rem; color: #c3d2ea; margin: 0 0 2rem; font-size: .95rem; }
+    .hero { position: relative; margin: 1.5rem 0 3rem; padding: 3.5rem 2rem 2.25rem; border: 1px solid var(--line); border-radius: 22px; overflow: hidden;
+      background: radial-gradient(120% 90% at 100% 0%, rgba(15,111,214,.22), transparent 60%), linear-gradient(180deg, #020718, #01030c); }
+    .label { color: var(--cyan); font-size: .85rem; letter-spacing: .08em; text-transform: uppercase; font-weight: 600; }
+    h1 { font-size: clamp(2rem, 6vw, 3.4rem); line-height: 1.1; max-width: 18ch; margin: .2rem 0 .6rem; font-weight: 600; letter-spacing: -.02em; }
+        .hero p.intro { max-width: 40rem; color: #c3d2ea; margin: 0 0 2rem; font-size: .95rem; }
     .stats { display: flex; flex-wrap: wrap; gap: .6rem; margin: 0; padding: 0; list-style: none; }
     .stats li { border: 1px solid var(--line); background: rgba(4,10,28,.6); backdrop-filter: blur(6px); padding: .4rem .8rem; border-radius: 999px; font-size: .8rem; color: var(--muted); }
     .stats b { color: var(--cyan); font-weight: 600; }
 
     .index { list-style: none; margin: 0 0 4rem; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(15.5rem, 1fr)); gap: .75rem; }
-    .index a { display: flex; align-items: center; gap: .8rem; padding: .7rem .85rem; border: 1px solid var(--line); border-radius: 14px; background: var(--panel); text-decoration: none; font-size: .85rem; line-height: 1.35; transition: border-color .2s, transform .2s, background .2s; }
+    .index a { display: flex; align-items: center; gap: .8rem; padding: .7rem .85rem; border: 1px solid var(--line); border-radius: 14px; background: var(--panel); text-decoration: none; font-size: .95rem; font-weight: 500; line-height: 1.35; transition: border-color .2s, transform .2s, background .2s; }
     .index a:hover { border-color: var(--cyan); background: var(--panel-2); transform: translateY(-2px); }
     .ico { width: 44px; height: 44px; border-radius: 10px; flex: none; }
     .ph { display: grid; place-items: center; background: linear-gradient(135deg, #0a4a94, #2ac4f4); color: #01030c; font-weight: 800; }
 
     .app { position: relative; margin: 0 0 2.5rem; padding: 1.75rem; border: 1px solid var(--line); border-radius: 22px; scroll-margin-top: 1rem;
-      background: linear-gradient(180deg, var(--panel) 0%, var(--panel) 55%, #051a38 100%); }
+      background: var(--panel); }
     .app header { display: flex; align-items: center; gap: 1.1rem; }
-    .num { position: absolute; top: 1.2rem; right: 1.5rem; color: var(--cyan); opacity: .55; font-size: .85rem; }
+    .num { position: absolute; top: 1.2rem; right: 1.5rem; color: var(--cyan); opacity: .5; font-size: .85rem; font-weight: 600; }
     .icon { width: 72px; height: 72px; border-radius: 16px; flex: none; box-shadow: 0 0 0 1px var(--line), 0 8px 28px rgba(15,111,214,.3); }
     span.icon.ph { font-size: 1.4rem; }
     h2 { margin: 0; font-size: clamp(1.15rem, 3vw, 1.5rem); line-height: 1.25; font-weight: 600; letter-spacing: -.01em; }
-    .tag { margin: .25rem 0 0; color: var(--muted); font-size: .85rem; }
+    .tag { margin: .25rem 0 0; color: var(--muted); font-size: .95rem; }
     .stores { display: flex; flex-wrap: wrap; align-items: center; gap: .9rem; margin: 1.4rem 0 1.2rem; min-height: 44px; }
     .stores img { height: 44px; width: auto; display: block; }
     .badge { transition: transform .2s; }
@@ -67,27 +61,30 @@
     .shots img:first-child { margin-left: .25rem; }
 
     .body { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 2rem; }
-    .text p { margin: 0 0 1rem; color: #c3d2ea; font-size: .92rem; }
+    .text p { margin: 0 0 1rem; color: #c3d2ea; font-size: 1rem; }
     .text em { color: var(--fg); }
-    h3 { margin: 1.4rem 0 .5rem; color: var(--cyan); font-size: .85rem; font-weight: 500; letter-spacing: .06em; }
-    h3::before { content: "// "; opacity: .6; }
-    .text ul { margin: 0; padding: 0; list-style: none; }
-    .text li { position: relative; padding-left: 1.3rem; margin: .4rem 0; font-size: .88rem; color: #c3d2ea; }
-    .text li::before { content: ">"; position: absolute; left: 0; color: var(--cyan); }
+    h3 { margin: 1.4rem 0 .5rem; color: var(--cyan); font-size: .8rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+        .text ul { margin: 0; padding: 0; list-style: none; }
+    .text li { position: relative; padding-left: 1.3rem; margin: .4rem 0; font-size: .95rem; color: #c3d2ea; }
+    .text li::before { content: ""; position: absolute; left: .1rem; top: .7em; width: 6px; height: 6px; border-radius: 50%; background: var(--cyan); }
     .meta { margin: 0; align-self: start; border: 1px solid var(--line); border-radius: 14px; padding: .4rem 1rem; background: rgba(1,3,12,.5); }
     .meta div { padding: .65rem 0; border-bottom: 1px solid var(--line); }
     .meta div:last-child { border: 0; }
-    .meta dt { color: var(--cyan); font-size: .72rem; letter-spacing: .06em; text-transform: uppercase; }
-    .meta dd { margin: .1rem 0 0; font-size: .85rem; }
+    .meta dt { color: var(--cyan); font-size: .72rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+    .meta dd { margin: .1rem 0 0; font-size: .92rem; }
     .app footer { display: flex; gap: 1.5rem; margin-top: 1.5rem; padding-top: 1.1rem; border-top: 1px solid var(--line); font-size: .85rem; }
     .app footer a { color: var(--muted); text-decoration: none; }
     .app footer a:hover { color: var(--cyan); }
     .app footer a::after { content: " →"; }
 
-    .contact { margin-top: 3rem; padding: 2rem; border: 1px solid var(--line); border-radius: 22px; background: linear-gradient(180deg, var(--panel), #05234a); }
+    .contact { margin-top: 3rem; padding: 2rem; border: 1px solid var(--line); border-radius: 22px; background: var(--panel); }
     .contact h2 { margin-bottom: .5rem; }
-    .contact p { margin: 0; color: #c3d2ea; font-size: .92rem; max-width: 38rem; }
+    .contact p { margin: 0; color: #c3d2ea; font-size: 1rem; max-width: 38rem; }
     .contact a { color: var(--cyan); }
+    .reach { list-style: none; margin: 1.25rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: .75rem 2.5rem; }
+    .reach span { display: block; color: var(--muted); font-size: .72rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+    .reach a { font-size: 1.05rem; text-decoration: none; }
+    .reach a:hover { text-decoration: underline; }
 
     @media (max-width: 720px) {
       .hero { padding: 3rem 1.25rem 1.75rem; border-radius: 18px; }
@@ -102,14 +99,12 @@
 </head>
 <body>
   <main>
-    <nav class="top"><a class="logo" href="/" aria-label="Home">&lt;/&gt;</a><span><a href="/">Guillermo Lechuga</a> / <b>Portfolio</b></span></nav>
+    <nav class="top"><span><a href="/">Guillermo Lechuga</a> / <b>Portfolio</b></span></nav>
 
     <section class="hero">
-      <div class="label">Nombre</div>
-      <h1>Guillermo Lechuga</h1>
-      <div class="label">Profesión</div>
-      <p class="role">Mobile Engineer</p>
-      <p class="intro">Independent mobile developer based in Barcelona, Spain. I design, build and publish my own apps end to end, from game design and in-app purchases to analytics and store releases.</p>
+      <div class="label">Portfolio</div>
+      <h1>Apps and games, built end to end.</h1>
+      <p class="intro">I'm an independent mobile developer based in Barcelona, Spain. I design, build and publish my own apps end to end, from game design and in-app purchases to analytics and store releases.</p>
       <ul class="stats">
         <li><b>8</b> apps</li>
         <li><b>7</b> on the App Store</li>
@@ -189,7 +184,11 @@
 
     <section class="contact">
       <h2>Get in touch</h2>
-      <p>Questions, collaborations or press: each app has its own contact address on its <a href="/support/">support page</a>. Legal information is available in the <a href="/legal/">Privacy and Terms section</a>.</p>
+      <p>Open to collaborations, freelance projects and press enquiries. Reach me directly by email or phone. For help with a specific app, visit its <a href="/support/">support page</a>; legal details are in the <a href="/legal/">Privacy and Terms section</a>.</p>
+      <ul class="reach">
+        <li><span>Email</span><a href="mailto:glechuga@gmail.com">glechuga@gmail.com</a></li>
+        <li><span>Phone</span><a href="tel:+34696565558">+34 696 56 55 58</a></li>
+      </ul>
     </section>
   </main>
 </body>
