@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#01030c">
+  <title>Portfolio · Guillermo Lechuga</title>
+  <meta name="description" content="Mobile apps and games by Guillermo Lechuga, independent iOS and Android developer.">
+  <style>
+    :root {
+      --bg: #01030c; --panel: #040a1c; --panel-2: #06142e; --blue: #0a4a94; --blue-glow: #0f6fd6;
+      --cyan: #2ac4f4; --fg: #eaf2ff; --muted: #8ea2c0; --line: rgba(140,170,220,.22);
+      --mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.65 var(--mono); -webkit-font-smoothing: antialiased; }
+    a { color: inherit; }
+    a:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; border-radius: 6px; }
+    main { max-width: 64rem; margin: 0 auto; padding: 0 1.25rem 4rem; }
+
+    .top { display: flex; align-items: center; gap: .75rem; padding: 1.5rem 0 0; font-size: .85rem; color: var(--muted); }
+    .logo { width: 34px; height: 34px; display: grid; place-items: center; background: #06172f; color: var(--cyan); font-weight: 700; font-size: .85rem; border-radius: 4px; text-decoration: none; }
+    .top a:not(.logo) { text-decoration: none; }
+    .top a:not(.logo):hover { color: var(--cyan); }
+    .top b { color: var(--fg); font-weight: 500; }
+
+    .hero { position: relative; margin: 1.5rem 0 3rem; padding: 4.5rem 2rem 2.5rem; border: 1px solid var(--line); border-radius: 22px; overflow: hidden;
+      background: linear-gradient(180deg, #01030c 0%, #020718 55%, #05234a 80%, #030d22 100%); isolation: isolate; }
+    .hero::before { content: ""; position: absolute; z-index: -1; width: 90%; height: 160%; right: -35%; bottom: -35%; border-radius: 50%;
+      border-top: 3px solid #35c8ff; box-shadow: 0 -8px 40px 4px rgba(42,196,244,.45), inset 0 14px 60px rgba(15,111,214,.35);
+      transform: rotate(-14deg); opacity: .9; }
+    .hero::after { content: ""; position: absolute; inset: auto 0 0 0; height: 38%; z-index: -1; background: linear-gradient(180deg, rgba(10,74,148,.55), rgba(3,10,30,0)); }
+    .label { color: var(--cyan); font-size: .85rem; letter-spacing: .06em; }
+    h1 { font-size: clamp(2rem, 6vw, 3.4rem); line-height: 1.1; margin: .2rem 0 .6rem; font-weight: 600; letter-spacing: -.02em; }
+    .role { font-size: clamp(1rem, 2.6vw, 1.3rem); margin: 0 0 1.5rem; color: var(--fg); }
+    .hero p.intro { max-width: 40rem; color: #c3d2ea; margin: 0 0 2rem; font-size: .95rem; }
+    .stats { display: flex; flex-wrap: wrap; gap: .6rem; margin: 0; padding: 0; list-style: none; }
+    .stats li { border: 1px solid var(--line); background: rgba(4,10,28,.6); backdrop-filter: blur(6px); padding: .4rem .8rem; border-radius: 999px; font-size: .8rem; color: var(--muted); }
+    .stats b { color: var(--cyan); font-weight: 600; }
+
+    .index { list-style: none; margin: 0 0 4rem; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(15.5rem, 1fr)); gap: .75rem; }
+    .index a { display: flex; align-items: center; gap: .8rem; padding: .7rem .85rem; border: 1px solid var(--line); border-radius: 14px; background: var(--panel); text-decoration: none; font-size: .85rem; line-height: 1.35; transition: border-color .2s, transform .2s, background .2s; }
+    .index a:hover { border-color: var(--cyan); background: var(--panel-2); transform: translateY(-2px); }
+    .ico { width: 44px; height: 44px; border-radius: 10px; flex: none; }
+    .ph { display: grid; place-items: center; background: linear-gradient(135deg, #0a4a94, #2ac4f4); color: #01030c; font-weight: 800; }
+
+    .app { position: relative; margin: 0 0 2.5rem; padding: 1.75rem; border: 1px solid var(--line); border-radius: 22px; scroll-margin-top: 1rem;
+      background: linear-gradient(180deg, var(--panel) 0%, var(--panel) 55%, #051a38 100%); }
+    .app header { display: flex; align-items: center; gap: 1.1rem; }
+    .num { position: absolute; top: 1.2rem; right: 1.5rem; color: var(--cyan); opacity: .55; font-size: .85rem; }
+    .icon { width: 72px; height: 72px; border-radius: 16px; flex: none; box-shadow: 0 0 0 1px var(--line), 0 8px 28px rgba(15,111,214,.3); }
+    span.icon.ph { font-size: 1.4rem; }
+    h2 { margin: 0; font-size: clamp(1.15rem, 3vw, 1.5rem); line-height: 1.25; font-weight: 600; letter-spacing: -.01em; }
+    .tag { margin: .25rem 0 0; color: var(--muted); font-size: .85rem; }
+    .stores { display: flex; flex-wrap: wrap; align-items: center; gap: .9rem; margin: 1.4rem 0 1.2rem; min-height: 44px; }
+    .stores img { height: 44px; width: auto; display: block; }
+    .badge { transition: transform .2s; }
+    .badge:hover { transform: translateY(-2px); }
+    .badge.soon { position: relative; opacity: .5; margin-bottom: 1.1rem; }
+    .badge.soon::after { content: "Coming soon"; position: absolute; left: 0; right: 0; bottom: -1.15rem; text-align: center; font-size: .68rem; color: var(--muted); }
+    .soon-text { font-size: .8rem; color: var(--muted); border: 1px dashed var(--line); padding: .6rem .9rem; border-radius: 10px; }
+
+    .shots { display: flex; gap: .8rem; overflow-x: auto; padding: .4rem 0 1rem; margin: 0 -.25rem 1rem; scroll-snap-type: x proximity; scrollbar-color: var(--blue) transparent; scrollbar-width: thin; }
+    .shots img { height: 380px; width: auto; flex: none; border-radius: 16px; border: 1px solid var(--line); scroll-snap-align: start; background: #000; }
+    .shots img:first-child { margin-left: .25rem; }
+
+    .body { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 2rem; }
+    .text p { margin: 0 0 1rem; color: #c3d2ea; font-size: .92rem; }
+    .text em { color: var(--fg); }
+    h3 { margin: 1.4rem 0 .5rem; color: var(--cyan); font-size: .85rem; font-weight: 500; letter-spacing: .06em; }
+    h3::before { content: "// "; opacity: .6; }
+    .text ul { margin: 0; padding: 0; list-style: none; }
+    .text li { position: relative; padding-left: 1.3rem; margin: .4rem 0; font-size: .88rem; color: #c3d2ea; }
+    .text li::before { content: ">"; position: absolute; left: 0; color: var(--cyan); }
+    .meta { margin: 0; align-self: start; border: 1px solid var(--line); border-radius: 14px; padding: .4rem 1rem; background: rgba(1,3,12,.5); }
+    .meta div { padding: .65rem 0; border-bottom: 1px solid var(--line); }
+    .meta div:last-child { border: 0; }
+    .meta dt { color: var(--cyan); font-size: .72rem; letter-spacing: .06em; text-transform: uppercase; }
+    .meta dd { margin: .1rem 0 0; font-size: .85rem; }
+    .app footer { display: flex; gap: 1.5rem; margin-top: 1.5rem; padding-top: 1.1rem; border-top: 1px solid var(--line); font-size: .85rem; }
+    .app footer a { color: var(--muted); text-decoration: none; }
+    .app footer a:hover { color: var(--cyan); }
+    .app footer a::after { content: " →"; }
+
+    .contact { margin-top: 3rem; padding: 2rem; border: 1px solid var(--line); border-radius: 22px; background: linear-gradient(180deg, var(--panel), #05234a); }
+    .contact h2 { margin-bottom: .5rem; }
+    .contact p { margin: 0; color: #c3d2ea; font-size: .92rem; max-width: 38rem; }
+    .contact a { color: var(--cyan); }
+
+    @media (max-width: 720px) {
+      .hero { padding: 3rem 1.25rem 1.75rem; border-radius: 18px; }
+      .app { padding: 1.25rem; }
+      .body { grid-template-columns: 1fr; gap: 1rem; }
+      .shots img { height: 320px; }
+      .num { display: none; }
+      .icon { width: 60px; height: 60px; border-radius: 14px; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+  </style>
+</head>
+<body>
+  <main>
+    <nav class="top"><a class="logo" href="/" aria-label="Home">&lt;/&gt;</a><span><a href="/">Guillermo Lechuga</a> / <b>Portfolio</b></span></nav>
+
+    <section class="hero">
+      <div class="label">Nombre</div>
+      <h1>Guillermo Lechuga</h1>
+      <div class="label">Profesión</div>
+      <p class="role">Mobile Engineer</p>
+      <p class="intro">Independent mobile developer based in Barcelona, Spain. I design, build and publish my own apps end to end, from game design and in-app purchases to analytics and store releases.</p>
+      <ul class="stats">
+        <li><b>8</b> apps</li>
+        <li><b>7</b> on the App Store</li>
+        <li><b>3</b> on Google Play · 3 coming soon</li>
+        <li><b>5</b> games · 1 music · 2 education</li>
+        <li>up to <b>9</b> languages</li>
+        <li>no accounts, privacy-first</li>
+      </ul>
+    </section>
+
+    <ul class="index"><li><a href="#alchemy-td"><img class="ico" src="/portfolio/images/alchemy-td-icon.jpg" width="48" height="48" alt=""><span>Alchemy: Merge Tower Defense</span></a></li><li><a href="#from-one-to-ten"><img class="ico" src="/portfolio/images/from-one-to-ten-icon.jpg" width="48" height="48" alt=""><span>From 1 to 10: Trivia Game</span></a></li><li><a href="#guess-what"><img class="ico" src="/portfolio/images/guess-what-icon.jpg" width="48" height="48" alt=""><span>Guess What: Charades Party</span></a></li><li><a href="#mind-gauge"><img class="ico" src="/portfolio/images/mind-gauge-icon.jpg" width="48" height="48" alt=""><span>Mind Gauge: Guess the Spectrum</span></a></li><li><a href="#jam-mate"><img class="ico" src="/portfolio/images/jam-mate-icon.jpg" width="48" height="48" alt=""><span>Jam Mate: AI Backing Tracks</span></a></li><li><a href="#little-gp"><span class="ico ph" aria-hidden="true">GP</span><span>Little GP</span></a></li><li><a href="#cap-comp"><img class="ico" src="/portfolio/images/cap-comp-icon.jpg" width="48" height="48" alt=""><span>CAP y Competencia Profesional</span></a></li><li><a href="#armas-test"><img class="ico" src="/portfolio/images/armas-test-icon.jpg" width="48" height="48" alt=""><span>Licencia de Armas: ArmasTest</span></a></li></ul>
+
+<article class="app" id="alchemy-td">
+<header><span class="num">01</span><img class="icon" src="/portfolio/images/alchemy-td-icon.jpg" width="72" height="72" alt=""><div><h2>Alchemy: Merge Tower Defense</h2><p class="tag">Merge elements into alchemical towers and defend the core.</p></div></header>
+<div class="stores"><a class="badge" href="https://apps.apple.com/app/id6822802204"><img src="/portfolio/images/badge-app-store.svg" width="132" height="44" alt="Download on the App Store"></a></div>
+<div class="shots"><img src="/portfolio/images/alchemy-td-1.jpg" width="175" height="380" alt="Alchemy: Merge Tower Defense screenshot 1" loading="lazy"><img src="/portfolio/images/alchemy-td-2.jpg" width="175" height="380" alt="Alchemy: Merge Tower Defense screenshot 2" loading="lazy"><img src="/portfolio/images/alchemy-td-3.jpg" width="175" height="380" alt="Alchemy: Merge Tower Defense screenshot 3" loading="lazy"><img src="/portfolio/images/alchemy-td-4.jpg" width="175" height="380" alt="Alchemy: Merge Tower Defense screenshot 4" loading="lazy"><img src="/portfolio/images/alchemy-td-5.jpg" width="175" height="380" alt="Alchemy: Merge Tower Defense screenshot 5" loading="lazy"></div>
+<div class="body"><div class="text"><p>Merge Fire, Water, Earth and Air into over 40 alchemical towers, then hold the line against 30 waves of living-mineral monsters. Every merge is a discovery: each new recipe fills a page of your Grimoire, all the way to the Philosopher's Stone.</p><p>Runs are varied (pick bases, equip a bench of catalysts, choose upgrades every few waves) and progress continues while the game is closed thanks to an offline Lab and Alembic.</p><h3>Highlights</h3><ul><li>15 maps across 5 regions, each ending in a three-phase Region Lord</li><li>40+ towers to discover by merging elements, plus a Bestiary of every monster</li><li>Idle progress: Lab research with real-time timers, even offline</li><li>Daily challenge with the same rules for everyone</li><li>Offline play with iCloud sync across devices</li></ul></div>
+<dl class="meta"><div><dt>Category</dt><dd>Games · Strategy</dd></div><div><dt>Released</dt><dd>Nov 2026</dd></div><div><dt>Platforms</dt><dd>iOS (iPhone &amp; iPad)</dd></div><div><dt>Languages</dt><dd>EN, FR, DE, IT, PT, ES</dd></div><div><dt>Price</dt><dd>Free</dd></div></dl></div>
+<footer><a href="/support/alchemy-td/">Support</a><a href="/legal/privacy/alchemy-td/">Privacy Policy</a></footer>
+</article>
+<article class="app" id="from-one-to-ten">
+<header><span class="num">02</span><img class="icon" src="/portfolio/images/from-one-to-ten-icon.jpg" width="72" height="72" alt=""><div><h2>From 1 to 10: Trivia Game</h2><p class="tag">The social trivia game where your ego is your biggest opponent.</p></div></header>
+<div class="stores"><a class="badge" href="https://apps.apple.com/app/id6762570431"><img src="/portfolio/images/badge-app-store.svg" width="132" height="44" alt="Download on the App Store"></a><a class="badge" href="https://play.google.com/store/apps/details?id=com.guillermolechuga.fromonetoten"><img src="/portfolio/images/badge-google-play.png" width="148" height="44" alt="Get it on Google Play"></a></div>
+<div class="shots"><img src="/portfolio/images/from-one-to-ten-1.jpg" width="175" height="380" alt="From 1 to 10: Trivia Game screenshot 1" loading="lazy"><img src="/portfolio/images/from-one-to-ten-2.jpg" width="175" height="380" alt="From 1 to 10: Trivia Game screenshot 2" loading="lazy"><img src="/portfolio/images/from-one-to-ten-3.jpg" width="175" height="380" alt="From 1 to 10: Trivia Game screenshot 3" loading="lazy"><img src="/portfolio/images/from-one-to-ten-4.jpg" width="175" height="380" alt="From 1 to 10: Trivia Game screenshot 4" loading="lazy"><img src="/portfolio/images/from-one-to-ten-5.jpg" width="175" height="380" alt="From 1 to 10: Trivia Game screenshot 5" loading="lazy"></div>
+<div class="body"><div class="text"><p>A pass-and-play party game inspired by the French format <em>Tu te mets combien ?</em>. Pick a topic, rate how confident you are from 1 to 10, then answer: the higher the level, the harder the question and the bigger the reward.</p><p>Designed for one phone and a group of friends, with special events like Blind Bet and Double Points to shake up the leaderboard.</p><h3>Highlights</h3><ul><li>100 topics in the fully free Sapiens category</li><li>Lite categories to try 10 topics each; Premium unlocks the full catalogue</li><li>Pass-and-play for the whole party on a single device</li><li>Zero-friction rules and offline play</li></ul></div>
+<dl class="meta"><div><dt>Category</dt><dd>Games · Trivia, Board</dd></div><div><dt>Released</dt><dd>May 2026</dd></div><div><dt>Platforms</dt><dd>iOS (iPhone &amp; iPad) and Android</dd></div><div><dt>Languages</dt><dd>EN, FR, RU, ES</dd></div><div><dt>Price</dt><dd>Free, Premium unlock (in-app purchase)</dd></div></dl></div>
+<footer><a href="/support/from-one-to-ten/">Support</a><a href="/legal/privacy/from-one-to-ten/">Privacy Policy</a></footer>
+</article>
+<article class="app" id="guess-what">
+<header><span class="num">03</span><img class="icon" src="/portfolio/images/guess-what-icon.jpg" width="72" height="72" alt=""><div><h2>Guess What: Charades Party</h2><p class="tag">Modern charades for parties, family nights and classrooms.</p></div></header>
+<div class="stores"><a class="badge" href="https://apps.apple.com/app/id6759858724"><img src="/portfolio/images/badge-app-store.svg" width="132" height="44" alt="Download on the App Store"></a><a class="badge" href="https://play.google.com/store/apps/details?id=com.guillermolechuga.guesswhat"><img src="/portfolio/images/badge-google-play.png" width="148" height="44" alt="Get it on Google Play"></a></div>
+<div class="shots"><img src="/portfolio/images/guess-what-1.jpg" width="175" height="380" alt="Guess What: Charades Party screenshot 1" loading="lazy"><img src="/portfolio/images/guess-what-2.jpg" width="175" height="380" alt="Guess What: Charades Party screenshot 2" loading="lazy"><img src="/portfolio/images/guess-what-3.jpg" width="175" height="380" alt="Guess What: Charades Party screenshot 3" loading="lazy"><img src="/portfolio/images/guess-what-4.jpg" width="175" height="380" alt="Guess What: Charades Party screenshot 4" loading="lazy"><img src="/portfolio/images/guess-what-5.jpg" width="175" height="380" alt="Guess What: Charades Party screenshot 5" loading="lazy"></div>
+<div class="body"><div class="text"><p>Choose a deck, act out or describe the word on screen, and score points before time runs out. Inspired by Time's Up and Monikers, it replaces paper cards and external timers with a fast, minimalist interface.</p><p>Players can also create their own decks for inside jokes, family challenges or classroom activities.</p><h3>Highlights</h3><ul><li>Dozens of themed categories, from movies and music to everyday objects</li><li>Custom decks with your own words and clues</li><li>Built to be passed around at dinners, parties and gatherings</li><li>Open the app, pick a category and play in seconds</li></ul></div>
+<dl class="meta"><div><dt>Category</dt><dd>Games · Word, Board</dd></div><div><dt>Released</dt><dd>Mar 2026</dd></div><div><dt>Platforms</dt><dd>iOS (iPhone &amp; iPad) and Android</dd></div><div><dt>Languages</dt><dd>EN, FR, DE, IT, PT, RU, ZH, ES</dd></div><div><dt>Price</dt><dd>Free with four decks, Premium unlock (in-app purchase)</dd></div></dl></div>
+<footer><a href="/support/guess-what/">Support</a><a href="/legal/privacy/guess-what/">Privacy Policy</a></footer>
+</article>
+<article class="app" id="mind-gauge">
+<header><span class="num">04</span><img class="icon" src="/portfolio/images/mind-gauge-icon.jpg" width="72" height="72" alt=""><div><h2>Mind Gauge: Guess the Spectrum</h2><p class="tag">A social guessing game about thinking on the same wavelength.</p></div></header>
+<div class="stores"><a class="badge" href="https://apps.apple.com/app/id6778102245"><img src="/portfolio/images/badge-app-store.svg" width="132" height="44" alt="Download on the App Store"></a></div>
+<div class="shots"><img src="/portfolio/images/mind-gauge-1.jpg" width="175" height="380" alt="Mind Gauge: Guess the Spectrum screenshot 1" loading="lazy"><img src="/portfolio/images/mind-gauge-2.jpg" width="175" height="380" alt="Mind Gauge: Guess the Spectrum screenshot 2" loading="lazy"><img src="/portfolio/images/mind-gauge-3.jpg" width="175" height="380" alt="Mind Gauge: Guess the Spectrum screenshot 3" loading="lazy"><img src="/portfolio/images/mind-gauge-4.jpg" width="175" height="380" alt="Mind Gauge: Guess the Spectrum screenshot 4" loading="lazy"><img src="/portfolio/images/mind-gauge-5.jpg" width="175" height="380" alt="Mind Gauge: Guess the Spectrum screenshot 5" loading="lazy"></div>
+<div class="body"><div class="text"><p>Each round shows a spectrum between two opposite ideas. One player secretly sees the target and gives a clue; everyone else debates it, moves the needle and reveals how close the group came.</p><p>Play in teams or cooperatively on a single device, with prompt packs covering food, sport, work, parties, history, pop culture and deeper topics.</p><h3>Highlights</h3><ul><li>Team and cooperative modes, pass and play</li><li>Score up to four points for hitting the centre of the hidden target</li><li>End-of-game stats: rankings, averages, bullseyes and best clue</li><li>No account required</li></ul></div>
+<dl class="meta"><div><dt>Category</dt><dd>Games · Board, Family</dd></div><div><dt>Released</dt><dd>Jun 2026</dd></div><div><dt>Platforms</dt><dd>iOS (iPhone &amp; iPad)</dd></div><div><dt>Languages</dt><dd>EN, FR, DE, IT, PT, RU, ES</dd></div><div><dt>Price</dt><dd>Free, prompt packs as in-app purchases</dd></div></dl></div>
+<footer><a href="/support/mind-gauge/">Support</a><a href="/legal/privacy/mind-gauge/">Privacy Policy</a></footer>
+</article>
+<article class="app" id="jam-mate">
+<header><span class="num">05</span><img class="icon" src="/portfolio/images/jam-mate-icon.jpg" width="72" height="72" alt=""><div><h2>Jam Mate: AI Backing Tracks</h2><p class="tag">An original full band that builds itself around you, in any key, style and tempo.</p></div></header>
+<div class="stores"><a class="badge" href="https://apps.apple.com/app/id6797809320"><img src="/portfolio/images/badge-app-store.svg" width="132" height="44" alt="Download on the App Store"></a><a class="badge soon" href="https://play.google.com/store/apps/details?id=com.guillermolechuga.jammate"><img src="/portfolio/images/badge-google-play.png" width="148" height="44" alt="Get it on Google Play"></a></div>
+<div class="shots"><img src="/portfolio/images/jam-mate-1.jpg" width="175" height="380" alt="Jam Mate: AI Backing Tracks screenshot 1" loading="lazy"><img src="/portfolio/images/jam-mate-2.jpg" width="175" height="380" alt="Jam Mate: AI Backing Tracks screenshot 2" loading="lazy"><img src="/portfolio/images/jam-mate-3.jpg" width="175" height="380" alt="Jam Mate: AI Backing Tracks screenshot 3" loading="lazy"><img src="/portfolio/images/jam-mate-4.jpg" width="175" height="380" alt="Jam Mate: AI Backing Tracks screenshot 4" loading="lazy"><img src="/portfolio/images/jam-mate-5.jpg" width="175" height="380" alt="Jam Mate: AI Backing Tracks screenshot 5" loading="lazy"></div>
+<div class="body"><div class="text"><p>Practice chords, improvise solos and play along without hunting for the right track. Choose a musical direction and Jam Mate generates a full band (piano, bass, guitar, strings, lead voice and drums) in the key and tempo you want.</p><p>You can reshape the chord progression while playback continues, mute or solo instruments, and save jams and presets to come back to later.</p><h3>Highlights</h3><ul><li>26 styles: blues, jazz, funk, rock, soul, reggae, Latin, hip-hop, techno and more</li><li>Any key, major or minor, 60 to 180 BPM, with metronome and count-in</li><li>Guitar, piano and ukulele chord hints</li><li>Undo/redo, per-instrument shuffle and automatic evolving changes</li><li>Saved jams, favourites and configuration presets; no account needed</li></ul></div>
+<dl class="meta"><div><dt>Category</dt><dd>Music · Education</dd></div><div><dt>Released</dt><dd>Aug 2026</dd></div><div><dt>Platforms</dt><dd>iOS (iPhone &amp; iPad); Android coming soon</dd></div><div><dt>Languages</dt><dd>EN, FR, DE, IT, JA, KO, PT, ZH, ES</dd></div><div><dt>Price</dt><dd>Free, Premium subscription (in-app purchase)</dd></div></dl></div>
+<footer><a href="/support/jam-mate/">Support</a><a href="/legal/privacy/jam-mate/">Privacy Policy</a></footer>
+</article>
+<article class="app" id="little-gp">
+<header><span class="num">06</span><span class="icon ph" aria-hidden="true">GP</span><div><h2>Little GP</h2><p class="tag">A racing game with a built-in track editor, ghost laps and leaderboards.</p></div></header>
+<div class="stores"><span class="soon-text">App Store: coming soon</span><a class="badge soon" href="https://play.google.com/store/apps/details?id=com.guillermolechuga.littlegp"><img src="/portfolio/images/badge-google-play.png" width="148" height="44" alt="Get it on Google Play"></a></div>
+
+<div class="body"><div class="text"><p>A small racing game with multiple cars, tracks and cups, medals to earn and ghost laps to beat. You can design your own circuits in the track editor.</p><p>Little GP shows no ads, needs no account and keeps all progress on your device.</p><h3>Highlights</h3><ul><li>Cars, tracks, cups, medals and personal records</li><li>Ghost laps to race against your best times</li><li>Track editor to build and play your own circuits</li><li>Game Center leaderboards on iOS</li><li>One-time premium unlock, no ads</li></ul></div>
+<dl class="meta"><div><dt>Category</dt><dd>Games · Racing</dd></div><div><dt>Platforms</dt><dd>iOS and Android (coming soon)</dd></div><div><dt>Languages</dt><dd>EN</dd></div><div><dt>Price</dt><dd>Free, one-time premium unlock</dd></div></dl></div>
+<footer><a href="/support/little-gp/">Support</a><a href="/legal/privacy/little-gp/">Privacy Policy</a></footer>
+</article>
+<article class="app" id="cap-comp">
+<header><span class="num">07</span><img class="icon" src="/portfolio/images/cap-comp-icon.jpg" width="72" height="72" alt=""><div><h2>CAP y Competencia Profesional</h2><p class="tag">Exam preparation for professional drivers in Spain (Spanish-language app).</p></div></header>
+<div class="stores"><a class="badge" href="https://apps.apple.com/app/id6814618593"><img src="/portfolio/images/badge-app-store.svg" width="132" height="44" alt="Download on the App Store"></a><a class="badge" href="https://play.google.com/store/apps/details?id=com.guillermolechuga.capcomp"><img src="/portfolio/images/badge-google-play.png" width="148" height="44" alt="Get it on Google Play"></a></div>
+<div class="shots"><img src="/portfolio/images/cap-comp-1.jpg" width="175" height="380" alt="CAP y Competencia Profesional screenshot 1" loading="lazy"><img src="/portfolio/images/cap-comp-2.jpg" width="175" height="380" alt="CAP y Competencia Profesional screenshot 2" loading="lazy"><img src="/portfolio/images/cap-comp-3.jpg" width="175" height="380" alt="CAP y Competencia Profesional screenshot 3" loading="lazy"><img src="/portfolio/images/cap-comp-4.jpg" width="175" height="380" alt="CAP y Competencia Profesional screenshot 4" loading="lazy"><img src="/portfolio/images/cap-comp-5.jpg" width="175" height="380" alt="CAP y Competencia Profesional screenshot 5" loading="lazy"></div>
+<div class="body"><div class="text"><p>Study for the CAP and the Competencia Profesional transport exams, for goods or passengers. Pick your target exam, practise with quick tests or full mock exams and understand every answer with a clear explanation.</p><p>A review section sorts questions into pending, failed, doubtful and mastered, and progress charts show an estimated pass probability and accuracy per topic.</p><h3>Highlights</h3><ul><li>Content tailored to CAP or Competencia Profesional, goods or passengers</li><li>Quick daily tests and full exam simulations</li><li>Explanation for every answer and flagged-question review</li><li>Estimated pass probability and progress over time</li></ul></div>
+<dl class="meta"><div><dt>Category</dt><dd>Education</dd></div><div><dt>Released</dt><dd>Sep 2026</dd></div><div><dt>Platforms</dt><dd>iOS (iPhone) and Android</dd></div><div><dt>Languages</dt><dd>Spanish content</dd></div><div><dt>Price</dt><dd>Free, Premium unlock (in-app purchase)</dd></div></dl></div>
+<footer><a href="/support/cap-comp/">Support</a><a href="/legal/privacy/cap-comp/">Privacy Policy (ES)</a></footer>
+</article>
+<article class="app" id="armas-test">
+<header><span class="num">08</span><img class="icon" src="/portfolio/images/armas-test-icon.jpg" width="72" height="72" alt=""><div><h2>Licencia de Armas: ArmasTest</h2><p class="tag">Study for the Guardia Civil weapons licence exam (Spanish-language app).</p></div></header>
+<div class="stores"><a class="badge" href="https://apps.apple.com/app/id6811419772"><img src="/portfolio/images/badge-app-store.svg" width="132" height="44" alt="Download on the App Store"></a><a class="badge soon" href="https://play.google.com/store/apps/details?id=com.guillermolechuga.armastest"><img src="/portfolio/images/badge-google-play.png" width="148" height="44" alt="Get it on Google Play"></a></div>
+<div class="shots"><img src="/portfolio/images/armas-test-1.jpg" width="175" height="380" alt="Licencia de Armas: ArmasTest screenshot 1" loading="lazy"><img src="/portfolio/images/armas-test-2.jpg" width="175" height="380" alt="Licencia de Armas: ArmasTest screenshot 2" loading="lazy"><img src="/portfolio/images/armas-test-3.jpg" width="175" height="380" alt="Licencia de Armas: ArmasTest screenshot 3" loading="lazy"><img src="/portfolio/images/armas-test-4.jpg" width="175" height="380" alt="Licencia de Armas: ArmasTest screenshot 4" loading="lazy"><img src="/portfolio/images/armas-test-5.jpg" width="175" height="380" alt="Licencia de Armas: ArmasTest screenshot 5" loading="lazy"></div>
+<div class="body"><div class="text"><p>Prepare the official Guardia Civil weapons licence exam (permits D, E, F and hunting) with up-to-date multiple-choice questions and a detailed explanation for every answer.</p><p>Flashcards, mock exams and per-topic accuracy tracking show what to review next, and everything works offline.</p><h3>Highlights</h3><ul><li>Questions organised by permit: D, E, F and hunting</li><li>Explanations for correct and incorrect answers</li><li>Flashcards for key regulations and realistic exam simulations</li><li>Accuracy tracking by topic; offline study</li></ul></div>
+<dl class="meta"><div><dt>Category</dt><dd>Education</dd></div><div><dt>Released</dt><dd>Sep 2026</dd></div><div><dt>Platforms</dt><dd>iOS (iPhone); Android coming soon</dd></div><div><dt>Languages</dt><dd>Spanish content</dd></div><div><dt>Price</dt><dd>Free, Premium unlock (in-app purchase)</dd></div></dl></div>
+<footer><a href="/support/armas-test/">Support</a><a href="/legal/privacy/armas-test/">Privacy Policy (ES)</a></footer>
+</article>
+
+    <section class="contact">
+      <h2>Get in touch</h2>
+      <p>Questions, collaborations or press: each app has its own contact address on its <a href="/support/">support page</a>. Legal information is available in the <a href="/legal/">Privacy and Terms section</a>.</p>
+    </section>
+  </main>
+</body>
+</html>
