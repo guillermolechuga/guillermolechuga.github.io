@@ -2,9 +2,9 @@
 title: Privacy Policy – Alchemy TD
 ---
 
-*Last updated: October 26, 2026*
+*Last updated: December 11, 2026*
 
-This policy explains what information AlchemyTD ("the game", "we") handles, why, and the choices you have. The short version: you don't need an account, we never ask for your name or email inside the game, and analytics only run if you say yes.
+This policy explains what information AlchemyTD ("the game", "we") handles, why, and the choices you have. The short version: you don't need an account, we never ask for your name or email inside the game, and you can turn analytics off at any time.
 
 ## 1. Who is responsible
 
@@ -18,15 +18,16 @@ Contact for any privacy question or request: **alchemytd@gmail.com**
 
 Your progress (gold, gems, discovered recipes, Lab, records, settings) is stored on your device. If you turn on iCloud sync, it is also stored in your private iCloud database, managed by Apple under your Apple Account. We cannot see or access that data.
 
-### Analytics and crash reports (only with your consent)
+### Analytics and crash reports
 
-If you agree, the game uses Google Firebase Analytics and Firebase Crashlytics to understand how the game is played and to fix crashes. This includes:
+The game uses Google Firebase Analytics and Firebase Crashlytics to understand how the game is played and to fix crashes. This includes:
 
 - Gameplay events (for example: a run started or ended, the wave reached, a recipe discovered, a screen opened).
 - Basic technical data: device model, OS version, app version, language and country/region.
+- A random app instance identifier that Firebase creates for this installation. It isn't linked to your name, email or Apple Account.
 - Crash reports: the state of the app when it crashed.
 
-Collection is off until you accept. We do not use the advertising identifier (IDFA) for analytics, we do not set a user ID, and analytics data is never used for advertising. You can turn it off at any time in Settings → Privacy, where you can also export the local log of what the game has recorded.
+Analytics are on from the first launch, and you can turn them off at any time in Settings → Privacy ("Share anonymous stats"); from then on no gameplay events are sent. Crash reports are anonymous and always sent, so we can fix problems. We do not use the advertising identifier (IDFA) or the identifier for vendor (IDFV) for analytics, we do not set a user ID, and analytics data is never used for advertising. In Settings → Privacy you can also export the local log of what the game has recorded.
 
 ### Ads (optional)
 
@@ -40,7 +41,7 @@ More information: [How Google uses data from apps that use its services](https:/
 
 ### Purchases
 
-In-app purchases are processed by Apple. We never receive your payment details. We use RevenueCat to validate purchases and restore them on your devices; it receives an anonymous app identifier and your purchase receipts (product, date, price, country). It does not receive your name or email.
+In-app purchases are processed by Apple. We never receive your payment details. We use RevenueCat to validate purchases and restore them on your devices; it receives an anonymous app identifier and your purchase receipts (product, date, price, country). While analytics are on, it also receives Firebase's app instance identifier, so we can tell which gameplay led to a purchase; turning analytics off removes that link. It does not receive your name or email.
 
 ### Notifications
 
@@ -52,11 +53,11 @@ No account, name, email, phone number, contacts, photos, precise location or hea
 
 ## 3. Why we use it (legal bases)
 
-- **Consent:** analytics, crash reports and personalized ads.
+- **Consent:** personalized ads.
 - **Performance of a contract:** delivering and restoring your purchases.
-- **Legitimate interest:** serving non-personalized ads to keep the game free, and preventing fraud.
+- **Legitimate interest:** anonymous analytics, to balance and improve the game (you can object at any time by turning them off in Settings → Privacy); anonymous crash reports, to fix bugs; serving non-personalized ads to keep the game free; and preventing fraud.
 
-You can withdraw your consent at any time without affecting the game's core features.
+You can withdraw your consent, or turn analytics off, at any time without affecting the game's core features.
 
 ## 4. Service providers
 
@@ -79,7 +80,7 @@ We do not sell your personal data.
 
 ## 6. Your rights
 
-Depending on where you live (for example, under the EU GDPR or California's CCPA), you have the right to access, correct, delete, restrict or object to the processing of your data, to data portability, and to withdraw consent. Because we don't collect your name or email in the game, we may need some detail from you (for example, the approximate date of a purchase) to find your data.
+Depending on where you live (for example, under the EU GDPR or California's CCPA), you have the right to access, correct, delete, restrict or object to the processing of your data (for analytics, you can object directly by turning them off in Settings → Privacy), to data portability, and to withdraw consent. Because we don't collect your name or email in the game, we may need some detail from you (for example, the approximate date of a purchase) to find your data.
 
 To exercise any right, write to **alchemytd@gmail.com**. We'll reply within 30 days.
 
